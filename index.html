@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofie Rosenkrantz Hansen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>
+  /* Layout følger skitsen: logo og velkomsttekst øverst, undertitel + knapper, fuldbredde rullebånd set ovenfra med åbne kufferter, plante på båndets kant */
+  :root {
+    --cream: #fffff0;
+    --wine: #7a3a3d;
+    --wine-deep: #582629;
+    --ink: #1d1416;
+    --steel: #b8bbc2;
+    --footbg: #7a3a3d;
+    --display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+        --serif: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --h: clamp(290px, 36vw, 540px);   /* båndets højde styrer alt på båndet */
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--body); line-height: 1.55; overflow-x: hidden; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; }
+  /* flyve-cursor */
+  :root { --cur: url("assets/cursor.png") 7 7, auto; }
+  html, body, a, button, .work, .pill, .btn, label, summary, [role=button] { cursor: var(--cur) !important; }
+  * { cursor: var(--cur); }
+  input[type=text], input[type=email], textarea { cursor: text !important; }
+  /* GLEMT BAGAGE */
+  .lostrow { position: relative; display: flex; justify-content: flex-end; align-items: flex-start; height: 150px; padding: 0; }
+  .lost { position: relative; border: 0; background: none; padding: 0; width: 140px; transform: rotate(-4deg); transform-origin: 50% 100%; transition: transform .25s; }
+  .lost:hover, .lost:focus-visible { transform: rotate(2deg) translateY(-4px); }
+  .lost img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 6px rgba(0,0,0,.3)); }
+  .lost .ltag { position: absolute; right: -8px; bottom: -14px; width: 40px; height: auto; overflow: visible; filter: drop-shadow(0 3px 2px rgba(0,0,0,.3)); }
+  .fly { position: absolute; left: 0; top: 52px; z-index: 1; width: 58px; height: 58px; padding: 0; border: 0; background: none; color: #fffff0; }
+  .fly svg { display: block; width: 100%; height: 100%; fill: currentColor; filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); transition: transform .2s; }
+  .fly:hover svg, .fly:focus-visible svg { transform: translateY(-4px) rotate(-6deg); }
+  .lost { z-index: 2; }
+  .lostnote { z-index: 3; }
+  .contact { overflow-x: clip; }
+  html[data-theme="dark"] .fly { color: #fff; }
+  .lostnote { position: absolute; right: 156px; top: 0; width: 250px; padding: 14px 16px 16px; border-radius: 12px; background: #fffff0; color: #1d1416; border: 1.5px solid #b9b2ad; font-size: .9rem; line-height: 1.4; box-shadow: 0 10px 22px -10px rgba(0,0,0,.4); opacity: 0; transform: translateY(8px) scale(.96); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .lostlink { white-space: nowrap; display: table; margin-top: 10px; padding: 6px 16px; border-radius: 999px; border: 1.5px solid #7a3a3d; background: #7a3a3d; color: #fffff0; font: 600 .88rem/1.3 var(--body); text-decoration: none; transition: background-color .15s, color .15s; }
+  .lostlink:hover { background: #fffff0; color: #7a3a3d; }
+  .lostnote.on { opacity: 1; transform: none; pointer-events: auto; }
+  .lostnote b { display: block; margin-bottom: 4px; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: #7a3a3d; }
+  @media (max-width: 600px) { .lostnote { width: 170px; top: 0; right: 128px; font-size: .84rem; } .lost { width: 120px; } }
+  /* DARK MODE */
+  html[data-theme="dark"] { --cream: #1e1e20; --wine: #ffffff; --wine-deep: #e6e6e6; --ink: #efecec; --footbg: #3c3c40; color-scheme: dark; }
+  html[data-theme="dark"] .bp { --wine: #7a3a3d; --cream: #fffff0; --ink: #1d1416; }
+  html[data-theme="dark"] { --cur: url("assets/cursor-dark.png") 7 7, auto; }
+  html[data-theme="dark"] .lostnote { background: #fff; color: #000; border-color: #000; }
+  html[data-theme="dark"] .lostnote b { color: #000; }
+  html[data-theme="dark"] .lostlink { background: #000; border-color: #000; color: #fff; }
+  html[data-theme="dark"] .lostlink:hover { background: transparent; color: #000; }
+  html[data-theme="dark"] .ltag .tg { fill: #fff; stroke: #000; }
+  html[data-theme="dark"] .ltag .tf { fill: #000; }
+  html[data-theme="dark"] .tip { color: var(--cream); }
+  html[data-theme="dark"] .detail .bar { color: var(--cream); }
+  html[data-theme="dark"] .back { background: var(--cream); }
+  html[data-theme="dark"] .say { color: #1d1416; }
+  .contact .btnrow .btn { background: #fffff0; color: #7a3a3d; border-color: #fffff0; }
+  .contact .btnrow .btn:hover { background: transparent; color: #fffff0; border-color: #fffff0; }
+  html[data-theme="dark"] .contact .btn { background: transparent; color: #fff; border-color: #fff; }
+  html[data-theme="dark"] .contact .btn:hover, html[data-theme="dark"] .contact .btn.fill { background: #fff; color: #3c3c40; }
+  html[data-theme="dark"] .contact .btn.fill:hover { background: transparent; color: #fff; }
+  html[data-theme="dark"] .contact .copy { color: #fff; opacity: 1; border-top: 1px solid #fff; }
+  html[data-theme="dark"] .contact .bp-or { color: #fff; opacity: 1; }
+  html[data-theme="dark"] .contact h2, html[data-theme="dark"] .contact h2 .sub { color: #fff; }
+  html[data-theme="dark"] .bp .bp-head { background: #000; border-bottom: 0; color: #fff; }
+  html[data-theme="dark"] .bp .f.st b { color: #000; }
+  html[data-theme="dark"] .bp .f > span { color: #000; }
+  html[data-theme="dark"] .bp .f input, html[data-theme="dark"] .bp .f textarea { background: #fff; color: #000; border-bottom: 2px solid #000; }
+  html[data-theme="dark"] .bp .f input:focus, html[data-theme="dark"] .bp .f textarea:focus { background: #fff; border-bottom-color: #000; }
+  html[data-theme="dark"] .bp .f input::placeholder, html[data-theme="dark"] .bp .f textarea::placeholder { color: #666; }
+  html[data-theme="dark"] .bp .bp-note { color: #000; }
+  html[data-theme="dark"] .contact .bp .btn.fill { background: #000; color: #fff; border-color: #000; }
+  html[data-theme="dark"] .contact .bp .btn.fill:hover { background: transparent; color: #000; border-color: #000; }
+  body, .pill, .btn, .contact { transition: background-color .25s, color .25s, border-color .25s; }
+  .pills { position: relative; }
+  .pills .theme { position: absolute; right: 0; top: 0; font-family: var(--body); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+  /* TOP */
+  header.top { padding: 22px 28px 14px; }
+  .titlerow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; }
+  .name { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: .95; letter-spacing: -.055em; color: var(--wine); }
+  .name .dot { display: inline-block; box-sizing: border-box; width: .27em; height: .27em; margin-left: .09em; border: max(2.5px, .05em) solid var(--wine); border-radius: 50%; background: transparent; vertical-align: baseline; }
+  .tagline { margin: 0; font-family: var(--body); font-style: italic; font-weight: 400; font-size: clamp(1rem, 1.6vw, 1.3rem); color: var(--ink); }
+  .welcome { margin-top: 18px; }
+  .hello { margin: 0 0 8px; font-family: var(--display); font-weight: 800; font-size: clamp(1.3rem, 2.4vw, 1.9rem); line-height: 1.1; letter-spacing: -.03em; color: var(--wine); }
+  .welcome p { margin: 0; font-weight: 400; font-size: clamp(.95rem, 1.3vw, 1.1rem); max-width: 58em; }
+  .pills { margin: 16px 0 0; padding-bottom: 18px; border-bottom: 1.5px solid var(--wine); }
+  @media (min-width: 701px) { .welcome { max-width: calc(100% - max(0px, 3vw + var(--pw) - max(28px, (100vw - 1240px) / 2 + 28px)) + var(--pw) * .08 - 10px); } }
+  @media (max-width: 700px) { header.top { padding-bottom: 165px; } .beltwrap .say { right: 12px; transform: translate(0, 6px) scale(.96); } .beltwrap .say.on { transform: none; } .beltwrap .say::before, .beltwrap .say::after { left: auto; margin-left: 0; right: calc(3vw + var(--pw) / 2 - 18px); } }
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill { display: inline-block; font: 600 .95rem/1.3 var(--body); text-decoration: none; color: var(--wine); background: var(--cream); border: 1.5px solid var(--wine); border-radius: 999px; padding: 6px 18px; cursor: pointer; transition: background-color .15s, color .15s; }
+  .pill:hover { background: var(--wine); color: var(--cream); }
+  .pill.fill { background: var(--wine); color: var(--cream); }
+  .pill.fill:hover { background: var(--cream); color: var(--wine); }
+
+  /* BÅND */
+  .beltwrap { position: relative; margin-top: 4px; }
+  .welcome .psst { margin: 10px 0 0; font-family: var(--body); font-style: italic; font-weight: 600; font-size: .95rem; color: var(--wine); }
+  .belt { position: relative; height: var(--h); overflow: hidden; background: #6b6d73; }
+  .belt::before { /* ruller: din egen tekstur, gentaget */
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,0) 16%, rgba(0,0,0,0) 84%, rgba(0,0,0,.5)),
+      url("assets/belt-tile.webp") 0 0 / auto 100% repeat-x #4a4b50;
+  }
+  .belt::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 22px; background: linear-gradient(#e9eaee, #a4a7af 60%, #7d8088); border-bottom: 2px solid #55575d; z-index: 3; }
+  .barb { position: absolute; inset: auto 0 0 0; height: 22px; background: linear-gradient(#7d8088, #a4a7af 40%, #e9eaee); border-top: 2px solid #55575d; z-index: 3; }
+  .edge { position: absolute; top: 0; bottom: 0; width: 8%; z-index: 4; pointer-events: none; }
+  .edge.l { left: 0; background: linear-gradient(90deg, #e2e3e7, rgba(226,227,231,0)); }
+  .edge.r { right: 0; background: linear-gradient(270deg, #e2e3e7, rgba(226,227,231,0)); }
+  .track { position: absolute; left: 0; top: 0; bottom: 0; display: flex; align-items: center; width: max-content; will-change: transform; z-index: 2; }
+  .slot { flex: none; position: relative; display: flex; align-items: center; justify-content: center; height: 100%; padding: 0 calc(var(--h) * .11); }
+  .slot svg { display: block; overflow: visible; filter: drop-shadow(0 10px 8px rgba(0,0,0,.5)); }
+  .slot.thing { transform: translateY(var(--dy, 0)); }
+  .tbox { position: relative; }
+  .tin { position: absolute; left: 50%; top: 50%; }
+  .case { position: relative; height: calc(var(--h) * .78); }
+  .case > img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 14px 10px rgba(0,0,0,.55)); }
+  .slot.thing img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 9px rgba(0,0,0,.5)); }
+
+  .work { position: absolute; left: var(--cx, 74.5%); top: var(--cy, 47%); width: var(--d, 40%); aspect-ratio: 1; margin: 0; padding: 0; border: 0; border-radius: 50%; transform: translate(-50%, -50%); cursor: pointer; background: #e9d3d1; overflow: visible; transition: transform .3s cubic-bezier(.2,.9,.3,1.25); z-index: 5; }
+  .work .disc { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(0,0,0,.5), 0 0 0 4px rgba(255,255,255,.85); font-family: var(--serif); font-size: 1.3rem; color: var(--wine); text-align: center; padding: 14px; }
+  .work.ph .disc { background: repeating-linear-gradient(45deg, #ecd3d0 0 10px, #f6e6e3 10px 20px); }
+  .work .disc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .work:hover, .work:focus-visible { transform: translate(-50%, -50%) scale(1.2); z-index: 12; }
+  .slot:hover, .slot:focus-within { z-index: 12; }
+  .tip { position: absolute; left: -8%; bottom: 82%; width: max-content; max-width: 190px; background: var(--wine); color: #fff; font-family: var(--serif); font-style: normal; font-weight: 600; font-size: .85rem; line-height: 1.1; padding: 6px 12px 7px; border-radius: 12px; box-shadow: 0 5px 12px rgba(0,0,0,.4); opacity: 0; transform: translateY(8px) scale(.96); transform-origin: 20% 100%; transition: opacity .18s, transform .18s; pointer-events: none; text-align: left; white-space: normal; }
+  .work:hover .tip, .work:focus-visible .tip { opacity: 1; transform: none; }
+
+  .arrow { position: absolute; z-index: 8; top: 50%; margin-top: -27px; width: 54px; height: 54px; border-radius: 50%; border: 3px solid #fff; background: rgba(88,38,41,.9); color: #fff; font: 700 2rem/1 var(--display); cursor: pointer; display: none; padding: 0 0 4px; touch-action: manipulation; }
+  .arrow.l { left: 10px; } .arrow.r { right: 10px; }
+  @media (pointer: coarse), (max-width: 760px) { .arrow { display: block; } }
+  .hintline { margin-top: 14px; font-weight: 700; text-align: center; font-family: var(--body); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--wine); pointer-events: none; }
+  .belt.reduced { overflow-x: auto; }
+
+  /* PLANTE */
+  :root { --pw: calc(var(--h) * .42); }
+  .plant { position: absolute; right: 3%; bottom: calc(100% - 3px); z-index: 9; width: var(--pw); aspect-ratio: 508 / 327; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .plant svg { position: absolute; left: 0; top: 0; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+  .plant:focus-visible { outline: 2px dashed var(--wine); outline-offset: 6px; border-radius: 12px; }
+  #pvg { will-change: transform; }
+  .say { position: absolute; z-index: 12; right: calc(3% + var(--pw) / 2); bottom: calc(100% + var(--pw) * .66 + 16px); width: max-content; max-width: 140px; margin: 0; padding: 6px 11px 8px; border-radius: 11px; background: #fff; border: 1.5px solid #b9b2ad; color: var(--ink); font-family: var(--body); font-style: normal; font-weight: 400; font-size: .8rem; line-height: 1.25; text-align: center; box-shadow: 0 4px 12px -6px rgba(0,0,0,.25); opacity: 0; transform: translate(50%, 6px) scale(.96); transition: opacity .25s, transform .25s; pointer-events: none; }
+  .say::before, .say::after { content: ""; position: absolute; left: 50%; margin-left: -6px; border: 6px solid transparent; }
+  .say::before { top: 100%; border-top-color: #b9b2ad; margin-top: 0; }
+  .say::after { top: calc(100% - 2px); border-top-color: #fff; }
+  .say.on { opacity: 1; transform: translate(50%, 0); }
+  .say b { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .say.pop b { animation: pop .5s; }
+  @keyframes pop { 40% { transform: scale(1.45); color: var(--wine); } }
+
+  /* INDHOLD */
+  .todo { font: 600 .68rem var(--body); background: #f1dcb4; color: #5a4312; padding: 1px 8px; border-radius: 3px; margin-left: 8px; vertical-align: middle; }
+
+  .contact { margin-top: 70px; background: var(--footbg); color: #fff; padding: 56px 0 34px; }
+  h2 { font-family: var(--display); font-weight: 900; font-size: clamp(2rem, 5vw, 3.2rem); line-height: .98; letter-spacing: -.045em; color: var(--wine); margin: 0 0 14px; }
+  .contact h2 { color: #fff; }
+  .contact h2 { margin-bottom: 24px; color: #fffff0; }
+  .contact .copy { margin: 44px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,240,.25); font-size: .82rem; color: #fffff0; opacity: .8; }
+  .contact h2 .sub { color: #fffff0; margin-left: 7px; font-style: italic; font-weight: 400; letter-spacing: 0; font-size: clamp(1.15rem, 2vw, 1.6rem); font-family: var(--body); }
+  .bp { --pk: #fffff0; --pkd: #e6e3c4; display: block; max-width: 760px; background: #fff; border-radius: 22px; overflow: hidden; color: var(--ink); box-shadow: 0 16px 30px -14px rgba(0,0,0,.6); }
+  .bp-head { display: flex; align-items: center; justify-content: flex-end; gap: 14px; background: var(--pk); color: var(--wine); padding: 14px 26px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; font-size: clamp(1rem, 2.4vw, 1.5rem); min-height: 62px; border-bottom: 2px dashed var(--pkd); }
+  .bp-head svg { width: 46px; height: 46px; margin-right: auto; }
+  .bp-body { padding: 22px 26px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; }
+  .toprow { grid-column: 1 / -1; display: flex; gap: 12px 34px; flex-wrap: wrap; }
+  .f { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .f.wide { grid-column: 1 / -1; }
+  .f > span { font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #6d6d73; }
+  .f.st b { font-family: var(--serif); font-weight: 800; font-size: 1.05rem; color: var(--wine); line-height: 1.25; padding: 7px 0; }
+  .f input, .f textarea { font: 500 .98rem/1.35 var(--body); color: var(--ink); background: #fbfbea; border: 0; border-bottom: 2px solid var(--pkd); border-radius: 8px 8px 0 0; padding: 8px 10px; width: 100%; resize: vertical; outline: none; }
+  .f input:focus, .f textarea:focus { border-bottom-color: var(--wine); background: #f6f6dc; }
+  .f input::placeholder, .f textarea::placeholder { color: #b9a3a8; }
+  .bp-send { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .bp-note { font-size: .86rem; color: var(--wine); }
+  .bp-or { margin: 26px 0 12px; color: #fff; font-size: .92rem; opacity: .85; }
+  .btnrow { grid-column: 1 / -1; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; font: 600 .95rem/1.3 var(--body); text-decoration: none; cursor: pointer; border: 1.5px solid var(--wine); color: var(--wine); background: var(--cream); padding: 6px 18px; border-radius: 999px; transition: background-color .15s, color .15s; }
+  .btn.fill { background: var(--wine); color: var(--cream); }
+  .btn:hover { background: var(--wine); color: var(--cream); }
+  .btn.fill:hover { background: var(--cream); color: var(--wine); }
+  .copied { min-height: 1.4rem; margin-top: 12px; font-style: italic; }
+
+  /* DETALJESIDE */
+  .detail { position: fixed; inset: 0; z-index: 50; background: var(--cream); overflow-y: auto; display: none; }
+  .detail.open { display: block; animation: slide .35s cubic-bezier(.2,.8,.2,1); }
+  @keyframes slide { from { transform: translateY(40px); opacity: 0; } }
+  .detail .bar { background: var(--wine); color: #fff; }
+  .detail .bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+  .back { font: 600 .95rem var(--body); background: #fff; color: var(--wine); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .detail article { max-width: 760px; margin: 0 auto; padding: 48px 28px 90px; }
+  .detail .circle { width: 170px; height: 170px; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 10px 24px rgba(0,0,0,.3); overflow: hidden; margin-bottom: 24px; background: repeating-linear-gradient(45deg, #ecd3d0 0 10px, #f6e6e3 10px 20px); }
+  .detail .circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .detail .k { text-transform: uppercase; letter-spacing: .1em; color: var(--wine); font-size: .8rem; font-weight: 600; }
+  .detail h2 { font-size: clamp(2.1rem, 6vw, 3.6rem); margin: 8px 0 20px; text-wrap: balance; }
+  .detail .body { font-size: 1.1rem; max-width: 38em; }
+  .detail .body p { margin: 0 0 1em; }
+  .detail .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+
+  @media (max-width: 860px) {
+    :root { --pw: calc(var(--h) * .56); }
+    .bp-body { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .detail.open { animation: none; } .work { transition: none; } .say, .say.pop b { transition: none; animation: none; } }
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <div class="titlerow">
+    <h1 class="name">Sofie Rosenkrantz Hansen<span class="dot" aria-hidden="true"></span></h1>
+    <p class="tagline">(Journalist med politologisk baggrund)</p>
+  </div>
+  <nav class="pills" aria-label="Genveje">
+      <a class="pill fill" href="#" title="Siden kommer snart">Om mig</a>
+      <a class="pill fill" href="#kontakt">Kontakt</a>
+      <button class="pill theme" id="theme" type="button" aria-label="Skift mellem lys og mørk tilstand" aria-pressed="false">☾ Mørk</button>
+    </nav>
+  <div class="welcome">
+    <h2 class="hello">Kære passager, velkommen til bagageudleveringen.</h2>
+    <p>Dine historier ankommer nu ved bånd nummer 7. Vi gør opmærksom på, at alle kufferter indeholder artikler, projekter og visuelle fortællinger skabt af Sofie Rosenkrantz Hansen. Tag, hvad du har lyst til, og læs det hele, inden du forlader hallen. Skulle du få lyst til at samarbejde, byder vi gerne på en plads ved vinduet.</p>
+    <p class="psst">Psst… Der er sjove hemmeligheder at finde, hvis du klikker rundt på siden.</p>
+  </div>
+</header>
+
+<div class="beltwrap">
+  <p class="say" id="say" role="status" aria-live="polite"></p>
+  <button class="plant" type="button" id="plant" aria-label="Vand planten" title="Vand planten">
+    <svg viewBox="0 0 508 652" aria-hidden="true" id="plantsvg">
+      <defs><linearGradient id="canb" x1="0" x2="1"><stop offset="0" stop-color="#4d7d72"/><stop offset=".28" stop-color="#8fbfb3"/><stop offset=".45" stop-color="#bfe0d7"/><stop offset=".75" stop-color="#67998d"/><stop offset="1" stop-color="#3f6c62"/></linearGradient><linearGradient id="cans" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4d7d72"/><stop offset=".5" stop-color="#9ccabe"/><stop offset="1" stop-color="#5a8c80"/></linearGradient><radialGradient id="dropg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#a6dcf5"/><stop offset="1" stop-color="#4aa3d6"/></radialGradient></defs>
+      <g id="pvs"><g id="pvg"><g id="pvz"><image href="assets/plant-low.webp" x="0" y="411" width="508" height="175"/></g></g></g>
+      <image href="assets/plant-top.webp" x="0" y="0" width="508" height="411"/>
+      <g id="can" style="opacity:0"><image href="assets/can.webp" x="-180" y="-111" width="303" height="187.2" style="filter: drop-shadow(0 5px 4px rgba(0,0,0,.35))"/></g>
+      <g id="splash"></g>
+      <g id="drops"></g>
+    </svg>
+  </button>
+
+  <div class="belt" id="belt" aria-label="Bagagebånd med mit arbejde">
+    <div class="edge l"></div><div class="edge r"></div><div class="barb"></div>
+    <button class="arrow l" type="button" id="goL" aria-label="Kør båndet til højre">‹</button>
+    <button class="arrow r" type="button" id="goR" aria-label="Kør båndet til venstre">›</button>
+    <div class="track" id="track"></div>
+  </div>
+    <div class="hintline">flyt musen mod kanten for at køre båndet</div>
+</div>
+
+
+<footer class="contact" id="kontakt">
+  <div class="wrap">
+    <h2>Tag plads på flyet <span class="sub">(og send mig lidt luftpost!)</span></h2>
+    <form class="bp" id="bp" novalidate>
+      <div class="bp-main">
+        <div class="bp-head"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><path d="M6 50c0-3 3-4 8-4h58c14 0 24 2 24 4s-10 4-24 4H14c-5 0-8-1-8-4z"/><path d="M44 47 30 8h9l30 39zM44 53 30 92h9l30-39z"/><path d="M16 47 8 30h7l14 17zM16 53 8 70h7l14-17z"/></g></svg><span>Boarding pass</span></div>
+        <div class="bp-body">
+          <div class="toprow"><div class="f st"><span>Gate</span><b>B7</b></div><div class="f st"><span>Sæde</span><b>1A</b></div><div class="f st"><span>Til</span><b>Vores fremtidige rejse</b></div></div>
+          <label class="f"><span>Navn</span><input type="text" id="f-name" autocomplete="name" placeholder="Dit navn"></label>
+          <label class="f"><span>Fra · din e-mail</span><input type="email" id="f-mail" autocomplete="email" placeholder="din@mail.dk" required></label>
+          <label class="f wide"><span>Besked</span><textarea id="f-msg" rows="4" placeholder="Har du en idé, en historie eller en opgave?" required></textarea></label>
+          <div class="bp-send"><button class="btn fill" type="submit">Send besked</button><span class="bp-note" id="bp-note" role="status"></span></div>
+        </div>
+      </div>
+    </form>
+    <p class="bp-or">Du kan også skrive direkte:</p>
+    <div class="btnrow">
+      <a class="btn" id="mail" href="mailto:sofiershansen@gmail.com">sofiershansen@gmail.com</a>
+      <button class="btn" type="button" id="copy">Kopiér e-mail</button>
+      <a class="btn" id="linkedin" href="#">LinkedIn</a>
+    </div>
+    <div class="copied" id="copied" role="status"></div>
+    <p class="copy">© 2026 Sofie Rosenkrantz Hansen</p>
+    <div class="lostrow">
+      <button class="fly" type="button" id="fly" aria-label="Send flyet afsted" title="Send flyet afsted"><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(90 16 16)"><path d="M16 3C17.5 3 18.3 5 18.3 8L18.3 12L29 19L29 21.5L18.3 18.5L18.1 24L21.5 26.2L21.5 28L16 26.6L10.5 28L10.5 26.2L13.9 24L13.7 18.5L3 21.5L3 19L13.7 12L13.7 8C13.7 5 14.5 3 16 3Z"/></g></svg></button>
+      <div class="lostnote" id="lostnote" role="status"><b>Glemt bagage</b>Du fandt min glemte bagage! Indeni ligger min yndlingsartikel lige nu:<a class="lostlink" id="lostlink" href="#" target="_blank" rel="noopener">Læs den her →</a></div>
+      <button class="lost" type="button" id="lost" aria-label="Åbn den glemte kuffert" title="Glemt bagage"><img src="assets/lost-case.webp" alt="" width="420" height="416"><svg class="ltag" viewBox="-4 -4 48 64" aria-hidden="true"><path d="M8 0C0 8 2 22 12 28" fill="none" stroke="#fffff0" stroke-width="1.5" transform="translate(6 -4)"/><g transform="rotate(12 22 36)"><rect class="tg" x="9" y="22" width="26" height="30" rx="3" fill="#fffff0" stroke="#7a3a3d" stroke-width="1.5"/><circle class="tf" cx="22" cy="28" r="2" fill="#7a3a3d"/><text class="tf" x="22" y="44" text-anchor="middle" font-size="6" font-weight="800" fill="#7a3a3d" font-family="Arial, sans-serif">GLEMT</text></g></svg></button>
+    </div>
+  </div>
+</footer>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
+  <div class="bar"><div class="wrap"><span id="d-job">bagageudlevering</span><button class="back" type="button" id="back">← tilbage til båndet</button></div></div>
+  <article>
+    <div class="circle" id="d-circle"></div>
+    <div class="k" id="d-kind"></div>
+    <h2 id="d-title" tabindex="-1"></h2>
+    <div class="body" id="d-body"></div>
+    <div class="actions" id="d-actions"></div>
+  </article>
+</div>
+
+<script>
+/* ============================================================
+   REDIGÉR HER. Båndet, listen og detaljesiderne bygger sig selv ud fra disse data.
+   Nyt værk: kopiér en { ... } blok i WORKS (og tilføj "w:N" i BELT, hvis det skal have en kuffert).
+   Værk-felter: job (skal matche et navn i JOBS), type, title, text (afsnit adskilles af en tom linje),
+                url (link til originalen), img (link til billedet i cirklen), placeholder: true = "eksempel"-mærke.
+   ============================================================ */
+var EMAIL = "sofiershansen@gmail.com";
+var LINKEDIN = "#";          // indsæt dit LinkedIn-link
+var WATER_START = 300;       // planten starter her
+
+var JOBS = [
+  { name: "Arbejdsplads 1", period: "2024 – 2025", role: "Jobtitel" },
+  { name: "Arbejdsplads 2", period: "2023 – 2024", role: "Jobtitel" },
+  { name: "Arbejdsplads 3", period: "2022 – 2023", role: "Jobtitel" }
+];
+
+var WORKS = [
+  { job: "Arbejdsplads 1", type: "Artikel", title: "De Forenede Bylivshuse", text: "Små portrætter fra to af Aarhus' bylivshuse, Domen og K10.\n\nSkriv her, hvad historien handler om, og hvordan du greb den an.", url: "#", img: "", placeholder: true },
+  { job: "Arbejdsplads 1", type: "Artikel", title: "Alternativet", text: "Skriv her, hvad historien handler om.", url: "#", img: "", placeholder: true },
+  { job: "Arbejdsplads 1", type: "Artikel", title: "Har du hørt om plejehjemmet i Kolt, der serverer 'majsdeller' med masser af økologisk kærlighed?", text: "Reportage fra et plejehjem, der satser på økologisk mad.\n\nSkriv her, hvad historien afslørede.", url: "https://sofiershansen.xyz/plejehjemmet/", img: "" },
+  { job: "Arbejdsplads 2", type: "Video", title: "Titel på en kort video", text: "Din rolle og resultatet.", url: "#", img: "", placeholder: true },
+  { job: "Arbejdsplads 2", type: "Sociale medier", title: "Titel på en kampagne", text: "Hvad blev resultatet?", url: "#", img: "", placeholder: true },
+  { job: "Arbejdsplads 3", type: "Grafik", title: "Titel på en grafik", text: "Hvad var opgaven, og hvilket program brugte du?", url: "#", img: "", placeholder: true },
+  { job: "Arbejdsplads 3", type: "Artikel", title: "Titel på en artikel", text: "Skriv her, hvad værket handler om.", url: "#", img: "", placeholder: true },
+  { job: "Arbejdsplads 3", type: "Video", title: "Titel på en video", text: "Skriv her, hvad værket handler om.", url: "#", img: "", placeholder: true },
+  { job: "Arbejdsplads 3", type: "Sociale medier", title: "Titel på et opslag", text: "Skriv her, hvad værket handler om.", url: "#", img: "", placeholder: true },
+  { job: "Arbejdsplads 3", type: "Grafik", title: "Titel på en grafik", text: "Skriv her, hvad værket handler om.", url: "#", img: "", placeholder: true },
+  { job: "Arbejdsplads 3", type: "Artikel", title: "Titel på en artikel", text: "Skriv her, hvad værket handler om.", url: "#", img: "", placeholder: true },
+  { job: "Arbejdsplads 3", type: "Video", title: "Titel på en video", text: "Skriv her, hvad værket handler om.", url: "#", img: "", placeholder: true },
+  { job: "Arbejdsplads 3", type: "Sociale medier", title: "Titel på en kampagne", text: "Skriv her, hvad værket handler om.", url: "#", img: "", placeholder: true },
+  { job: "Arbejdsplads 3", type: "Grafik", title: "Titel på en grafik", text: "Skriv her, hvad værket handler om.", url: "#", img: "", placeholder: true }
+];
+
+/* Rækkefølge på båndet. "case:stil:N" = åben kuffert med værk nr. N i cirklen ("-" = tom kuffert).
+   Kufferter: pink1, pink2, white, black, silver, gold, graphite.   Ting: matcha, croissant, tint, pho, yoghurt, sneakers. */
+var BELT = [
+  "case:pink1:0:6", "matcha", "case:silver:1:7", "tint", "case:white:2:8", "croissant", "case:graphite:3:9",
+  "sneakers", "case:pink2:4:10", "pho", "case:black:5:11", "yoghurt", "case:gold:12:13"
+];
+/* ============================================================ */
+
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function sv(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var detail = document.getElementById("detail");
+
+  /* ---------- kufferter og ting (dine billeder) ---------- */
+  var CASES = {"pink1": {"w": 721, "h": 593, "cx": 0.755, "cy": 0.47, "d": 0.36}, "pink2": {"w": 657, "h": 413, "cx": 0.755, "cy": 0.47, "d": 0.36}, "white": {"w": 371, "h": 354, "cx": 0.755, "cy": 0.47, "d": 0.36}, "black": {"w": 556, "h": 414, "cx": 0.755, "cy": 0.47, "d": 0.36}, "silver": {"w": 633, "h": 367, "cx": 0.755, "cy": 0.47, "d": 0.34}, "gold": {"w": 652, "h": 555, "cx": 0.755, "cy": 0.47, "d": 0.36}, "graphite": {"w": 466, "h": 454, "cx": 0.755, "cy": 0.47, "d": 0.34}};
+  var THINGS = { // højde som del af båndet, bredde/højde, grundvinkel
+    matcha: [.46, 315/481, 0], croissant: [.27, 520/449, -6], tint: [.44, 84/377, 64], pho: [.34, 367/367, 0], yoghurt: [.32, 373/380, 0], sneakers: [.4, 520/561, -8]
+  };
+  var uid = 0;
+  function thingEl(id) {
+    var d = THINGS[id]; if (!d) return null;
+    var slot = el("div", "slot thing"), n = (uid++);
+    var rot = d[2] + ((n * 53) % 21) - 10, rad = rot * Math.PI / 180;
+    var hh = d[0], ww = d[0] * d[1];
+    var bw = ww * Math.abs(Math.cos(rad)) + hh * Math.abs(Math.sin(rad)), bh = ww * Math.abs(Math.sin(rad)) + hh * Math.abs(Math.cos(rad));
+    slot.style.setProperty("--dy", (((n * 37) % 11) - 5) + "%");
+    var box = el("div", "tbox"); box.style.width = "calc(var(--h) * " + bw.toFixed(4) + ")"; box.style.height = "calc(var(--h) * " + bh.toFixed(4) + ")";
+    var inner = el("div", "tin"); inner.style.width = "calc(var(--h) * " + ww.toFixed(4) + ")"; inner.style.height = "calc(var(--h) * " + hh.toFixed(4) + ")"; inner.style.transform = "translate(-50%, -50%) rotate(" + rot + "deg)";
+    var im = new Image(); im.src = "assets/" + id + ".webp"; im.alt = ""; im.decoding = "async"; inner.appendChild(im);
+    box.appendChild(inner); slot.appendChild(box); return slot;
+  }
+  function workCase(parts) {
+    var m = CASES[parts[1]]; if (!m) return null;
+    var wi = parts[2] === "-" ? -1 : +parts[2], w = wi >= 0 ? WORKS[wi] : null;
+    var slot = el("div", "slot"), wrap = el("div", "case");
+    wrap.style.width = "calc(var(--h) * .78 * " + (m.w / m.h).toFixed(4) + ")";
+    if (parts[1] === "white") wrap.style.transform = "translateY(1%)";
+    var im = new Image(); im.src = "assets/case-" + parts[1] + ".webp"; im.alt = ""; im.decoding = "async"; wrap.appendChild(im);
+    var need = .44 / (.78 * m.w / m.h);
+    [[wi, Math.min(.86, Math.max(m.cx, .5 + need / 2))], [parts[3] === undefined ? -1 : +parts[3], Math.max(.14, Math.min(.25, .5 - need / 2))]].forEach(function (pr) {
+      var w = pr[0] >= 0 ? WORKS[pr[0]] : null; if (!w) return;
+      var b = el("button", "work" + (w.img ? "" : " ph")); b.type = "button";
+      b.style.setProperty("--cx", (pr[1] * 100) + "%"); b.style.setProperty("--cy", (m.cy * 100) + "%"); b.style.setProperty("--d", "calc(var(--h) * .36)");
+      b.setAttribute("aria-label", w.title + ". Åbn værket.");
+      var disc = el("span", "disc");
+      if (w.img) { var wim = new Image(); wim.src = w.img; wim.alt = ""; disc.appendChild(wim); } else disc.textContent = w.type;
+      b.appendChild(disc); b.appendChild(el("span", "tip", w.title)); b.dataset.i = pr[0];
+      wrap.appendChild(b);
+    });
+    slot.appendChild(wrap); return slot;
+  }
+
+  /* ---------- bygg båndet ---------- */
+  var track = document.getElementById("track"), belt = document.getElementById("belt");
+  var setW = 0;
+  function buildSet(clone) {
+    var frag = document.createDocumentFragment();
+    BELT.forEach(function (code) {
+      var parts = code.split(":"), node = null;
+      if (parts[0] === "case") node = workCase(parts);
+      else node = thingEl(parts[0]);
+      if (!node) return;
+      if (clone) { node.setAttribute("aria-hidden", "true"); Array.prototype.forEach.call(node.querySelectorAll("button"), function (b) { b.tabIndex = -1; }); }
+      frag.appendChild(node);
+    });
+    return frag;
+  }
+  function fill() {
+    track.textContent = "";
+    track.appendChild(buildSet(false));
+    setW = track.scrollWidth || 4000;
+    var n = 1; while (setW * n < window.innerWidth + setW) { track.appendChild(buildSet(true)); n++; }
+    track.appendChild(buildSet(true));
+    belt.classList.toggle("reduced", reduced);
+  }
+  fill();
+  track.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".work"); if (b) openWork(+b.dataset.i); });
+
+  /* ---------- musen styrer båndet ---------- */
+  var offset = 0, speed = 0, last = 0, hoverWork = false, pointerX = null, DRIFT = 50, MAX = 520;
+  function zoneSpeed(x) {
+    var r = belt.getBoundingClientRect(), f = (x - r.left) / r.width;
+    if (f > .66) return -MAX * Math.pow((f - .66) / .34, 1.3);
+    if (f < .34) return MAX * Math.pow((.34 - f) / .34, 1.3);
+    return 0;
+  }
+  belt.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") pointerX = e.clientX; });
+  belt.addEventListener("pointerleave", function () { pointerX = null; });
+  belt.addEventListener("mouseover", function (e) { hoverWork = !!(e.target.closest && e.target.closest(".work")); });
+  belt.addEventListener("focusin", function (e) { hoverWork = !!(e.target.closest && e.target.closest(".work")); });
+  belt.addEventListener("focusout", function () { hoverWork = false; });
+  var arrowDir = 0, arrowTimer = 0;
+  function hold(dir, ms) { arrowDir = dir; clearTimeout(arrowTimer); arrowTimer = setTimeout(function () { arrowDir = 0; }, ms); }
+  function arrow(id, dir) {
+    var b = document.getElementById(id);
+    b.addEventListener("pointerdown", function (e) { arrowDir = dir; clearTimeout(arrowTimer); e.preventDefault(); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { b.addEventListener(ev, function () { arrowTimer = setTimeout(function () { arrowDir = 0; }, 350); }); });
+    b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { hold(dir, 450); e.preventDefault(); } });
+  }
+  arrow("goL", 1); arrow("goR", -1);
+  document.addEventListener("keydown", function (e) {
+    if (detail.classList.contains("open")) return;
+    if (e.key === "ArrowRight") hold(-1, 300); if (e.key === "ArrowLeft") hold(1, 300);
+  });
+  document.addEventListener("visibilitychange", function () { last = 0; });
+  function tick(t) {
+    if (!last) last = t;
+    var dt = Math.min((t - last) / 1000, .1); last = t;
+    var target = DRIFT;
+    if (arrowDir) target = arrowDir * 420; else if (hoverWork) target = 0; else if (pointerX !== null) target = zoneSpeed(pointerX);
+    speed += (target - speed) * Math.min(1, dt * 5);
+    offset += speed * dt;
+    while (offset <= -setW) offset += setW; while (offset > 0) offset -= setW;
+    track.style.transform = "translateX(" + offset.toFixed(1) + "px)";
+    requestAnimationFrame(tick);
+  }
+  if (!reduced) requestAnimationFrame(tick);
+  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(fill, 250); });
+
+  /* ---------- planten: foto af hængende pothos ---------- */
+  var CUT = 411;
+  var dropsG = document.getElementById("drops"), splashG = document.getElementById("splash"), can = document.getElementById("can");
+  var pvz = document.getElementById("pvz"), pvg = document.getElementById("pvg"), say = document.getElementById("say");
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  var lowScale = 1;
+  var grown = false;
+  try { grown = localStorage.getItem("sofie-plant-grown") === "1"; } catch (e) {}
+  function setLow(k) { lowScale = k; pvz.setAttribute("transform", "translate(0 " + CUT + ") scale(1 " + k.toFixed(4) + ") translate(0 " + (-CUT) + ")"); }
+  setLow(grown ? 1.3 : 1);
+  pvg.style.transformOrigin = "254px " + CUT + "px";
+  var sway = (!reduced && pvg.animate) ? pvg.animate([{ transform: "rotate(-1.3deg)" }, { transform: "rotate(1.3deg)" }], { duration: 4200, direction: "alternate", iterations: Infinity, easing: "ease-in-out" }) : null;
+  function growOnce() { /* vokser kun første gang planten vandes, og kun nedad */
+    if (grown) return; grown = true;
+    try { localStorage.setItem("sofie-plant-grown", "1"); } catch (e) {}
+    var t0 = performance.now(), D = 3200;
+    (function step(now) {
+      var t = Math.min(1, (now - t0) / D), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      setLow(1 + .3 * e);
+      if (t < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  /* ranker (billedkoordinater), som vandet løber ned ad */
+  var VINES = [
+    [[130, 300], [140, 340], [150, 400], [155, 470], [160, 520], [165, 570]],
+    [[330, 290], [335, 340], [338, 420], [343, 490], [348, 560]]
+  ];
+  function vpath(v, t) {
+    var L = [0], i; for (i = 1; i < v.length; i++) L.push(L[i - 1] + Math.hypot(v[i][0] - v[i - 1][0], v[i][1] - v[i - 1][1]));
+    var d = t * L[L.length - 1]; for (i = 1; i < v.length - 1 && L[i] < d; i++);
+    var f = (d - L[i - 1]) / (L[i] - L[i - 1]), x = v[i - 1][0] + (v[i][0] - v[i - 1][0]) * f, y = v[i - 1][1] + (v[i][1] - v[i - 1][1]) * f;
+    if (y > CUT) y = CUT + (y - CUT) * lowScale;
+    return [x, y];
+  }
+
+  var count = WATER_START;
+  try { var saved = parseInt(localStorage.getItem("sofie-plant"), 10); if (saved >= WATER_START) count = saved; } catch (e) {}
+  var sayTimer = 0;
+  function showSay(html, ms, pop) {
+    say.innerHTML = html; say.classList.add("on");
+    if (pop) { say.classList.remove("pop"); void say.offsetWidth; say.classList.add("pop"); }
+    clearTimeout(sayTimer); sayTimer = setTimeout(function () { say.classList.remove("on"); }, ms);
+  }
+  function bump() {
+    count++; try { localStorage.setItem("sofie-plant", count); } catch (e) {}
+    say.dataset.kind = "count"; showSay("Planten er blevet vandet <b>" + count + "</b> gange", 3200, true);
+  }
+  function drop(x, y, vx, vy, dur, r) {
+    var d = sv("ellipse", { cx: x, cy: y, rx: r * .72, ry: r, fill: "url(#dropg)", opacity: ".95" }, dropsG), g = 900, T = dur / 1000;
+    var fr = [], n = 6, k;
+    for (k = 0; k <= n; k++) { var t = T * k / n; fr.push({ transform: "translate(" + (vx * t).toFixed(1) + "px," + (vy * t + .5 * g * t * t).toFixed(1) + "px)", opacity: k < n - 1 ? .95 : (k === n - 1 ? .7 : 0), offset: k / n }); }
+    var a = d.animate(fr, { duration: dur, easing: "linear" });
+    a.onfinish = function () { d.remove(); };
+  }
+  function dripDown() { /* vand løber ned ad de to ranker, og planten ryster let */
+    VINES.forEach(function (v, i) {
+      for (var j = 0; j < 2; j++) {
+        (function (delay) {
+          setTimeout(function () {
+            var c = sv("ellipse", { rx: 2.6, ry: 3.8, fill: "url(#dropg)", opacity: ".95" }, dropsG), t0 = performance.now(), D = 2200;
+            c.setAttribute("transform", "translate(-19.6 -37) scale(.8)");   // billedkoordinater -> kandens koordinatsystem
+            (function mv(now) {
+              var t = (now - t0) / D; if (t >= 1) { c.remove(); return; }
+              var p = vpath(v, t * t); c.setAttribute("cx", p[0]); c.setAttribute("cy", p[1] + 3); c.setAttribute("opacity", (1 - t * .5).toFixed(2));
+              requestAnimationFrame(mv);
+            })(t0);
+          }, delay);
+        })(700 + i * 300 + j * 650);
+      }
+    });
+    if (pvg.animate) pvg.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(3deg)" }, { transform: "rotate(-2deg)" }, { transform: "rotate(0deg)" }], { duration: 1300, easing: "ease-in-out" });
+  }
+  var PIV = [459, 65];                   // kandens omdrejningspunkt i plantens koordinater
+  var pourUntil = 0, pourTimer = 0, busy = false;
+  function pourLoop() {
+    if (performance.now() >= pourUntil) { canOut(); return; }
+    for (var i = 0; i < 3; i++) { (function (i) { setTimeout(function () { drop(PIV[0] - 159 + rnd(-1, 1), PIV[1] + 45 + (i - 1) * 8, -rnd(90, 140), rnd(-10, 10), rnd(380, 460), rnd(3, 4)); }, i * 14); })(i); }
+    pourTimer = setTimeout(pourLoop, 38);
+  }
+  function canOut() {
+    var a = can.animate([
+      { transform: "translate(" + PIV[0] + "px," + PIV[1] + "px) rotate(-38deg)", opacity: 1 },
+      { transform: "translate(" + PIV[0] + "px," + PIV[1] + "px) rotate(0deg)", opacity: 1, offset: .35 },
+      { transform: "translate(" + (PIV[0] + 200) + "px," + (PIV[1] - 20) + "px) rotate(6deg)", opacity: 0 }
+    ], { duration: 800, easing: "ease-in-out", fill: "forwards" });
+    a.onfinish = function () { can.style.opacity = 0; a.cancel(); busy = false; };
+  }
+  function water() {
+    bump();
+    if (reduced || !can.animate) { growOnce(); return; }
+    if (busy) { pourUntil = performance.now() + 900; return; }   // man kan blive ved med at vande
+    busy = true; pourUntil = performance.now() + 1700;
+    can.style.opacity = 1;
+    var a = can.animate([
+      { transform: "translate(" + (PIV[0] + 200) + "px," + (PIV[1] - 20) + "px) rotate(6deg)", opacity: 0 },
+      { transform: "translate(" + PIV[0] + "px," + PIV[1] + "px) rotate(0deg)", opacity: 1, offset: .45 },
+      { transform: "translate(" + PIV[0] + "px," + PIV[1] + "px) rotate(-38deg)", opacity: 1 }
+    ], { duration: 900, easing: "ease-in-out", fill: "forwards" });
+    a.onfinish = function () { pourUntil = performance.now() + 1700; pourLoop(); dripDown(); growOnce(); };
+  }
+  document.getElementById("plant").addEventListener("click", water);
+  var plantBtn = document.getElementById("plant");
+  function hintOn() { if (say.dataset.kind === "count" && say.classList.contains("on")) return; say.dataset.kind = "hint"; say.innerHTML = "Klik på planten"; clearTimeout(sayTimer); say.classList.add("on"); }
+  function hintOff() { if (say.dataset.kind === "hint") say.classList.remove("on"); }
+  plantBtn.addEventListener("mouseenter", hintOn); plantBtn.addEventListener("mouseleave", hintOff);
+  plantBtn.addEventListener("focus", hintOn); plantBtn.addEventListener("blur", hintOff);
+
+  /* ---------- detaljeside ---------- */
+  var lastFocus = null;
+  function openWork(i) { if (location.hash !== "#vaerk-" + i) location.hash = "vaerk-" + i; else route(); }
+  function route() {
+    var m = /^#vaerk-(\d+)$/.exec(location.hash), w = m && WORKS[+m[1]];
+    if (!w) { closeDetail(); return; }
+    document.getElementById("d-job").textContent = w.job;
+    document.getElementById("d-kind").textContent = w.type;
+    document.getElementById("d-title").textContent = w.title;
+    var c = document.getElementById("d-circle"); c.textContent = "";
+    if (w.img) { var im = new Image(); im.src = w.img; im.alt = ""; c.appendChild(im); }
+    var body = document.getElementById("d-body"); body.textContent = "";
+    (w.text || "").split(/\n\s*\n/).forEach(function (p) { body.appendChild(el("p", null, p)); });
+    var acts = document.getElementById("d-actions"); acts.textContent = "";
+    if (w.url && w.url !== "#") { var a = el("a", "btn fill", "Læs hele værket →"); a.href = w.url; a.target = "_blank"; a.rel = "noopener"; acts.appendChild(a); }
+    if (!detail.classList.contains("open")) lastFocus = document.activeElement;
+    detail.classList.add("open"); detail.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
+    detail.scrollTop = 0; document.getElementById("d-title").focus({ preventScroll: true });
+  }
+  function closeDetail() {
+    if (!detail.classList.contains("open")) return;
+    detail.classList.remove("open"); detail.setAttribute("aria-hidden", "true"); document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+  document.getElementById("back").addEventListener("click", function () { if (history.length > 1 && /^#vaerk-/.test(location.hash)) history.back(); else { location.hash = ""; closeDetail(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && detail.classList.contains("open")) document.getElementById("back").click(); });
+  window.addEventListener("hashchange", route);
+  route();
+
+  /* ---------- kontakt ---------- */
+  document.getElementById("mail").href = "mailto:" + EMAIL; document.getElementById("mail").textContent = EMAIL;
+  document.getElementById("linkedin").href = LINKEDIN;
+  document.getElementById("bp").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = document.getElementById("f-name").value.trim(), m = document.getElementById("f-mail"), t = document.getElementById("f-msg"), note = document.getElementById("bp-note");
+    if (!/^\S+@\S+\.\S+$/.test(m.value.trim())) { note.textContent = "Skriv din e-mail, så jeg kan svare dig."; m.focus(); return; }
+    if (!t.value.trim()) { note.textContent = "Skriv en besked først."; t.focus(); return; }
+    var body = t.value.trim() + "\n\n— " + (n || "") + "\n" + m.value.trim();
+    location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Besked fra" + (n ? " " + n : " din hjemmeside")) + "&body=" + encodeURIComponent(body);
+    note.textContent = "Din mail-app åbner nu. Tryk send dér, så svarer jeg på " + m.value.trim() + ".";
+  });
+  var copied = document.getElementById("copied");
+  document.getElementById("copy").addEventListener("click", function () {
+    var ok = function () { copied.textContent = "kopieret!"; setTimeout(function () { copied.textContent = ""; }, 2000); };
+    try { navigator.clipboard.writeText(EMAIL).then(ok, function () { copied.textContent = EMAIL; }); } catch (e) { copied.textContent = EMAIL; }
+  });
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById("theme");
+  function apply(t) {
+    if (t === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+    if (btn) { btn.textContent = t === "dark" ? "☀ Lys" : "☾ Mørk"; btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false"); }
+  }
+  var saved = null; try { saved = localStorage.getItem("sofie-theme"); } catch (e) {}
+  apply(saved === "dark" ? "dark" : "light");
+  if (btn) btn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    apply(next); try { localStorage.setItem("sofie-theme", next); } catch (e) {}
+  });
+})();
+</script>
+<script>
+(function () {
+  var lost = document.getElementById("lost"), note = document.getElementById("lostnote");
+  if (!lost || !note) return;
+  var row = lost.parentNode;
+  function sync() { row.classList.toggle("open", note.classList.contains("on")); }
+  lost.addEventListener("click", function (e) { e.stopPropagation(); note.classList.toggle("on"); sync(); });
+  document.addEventListener("click", function () { note.classList.remove("on"); sync(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { note.classList.remove("on"); sync(); } });
+})();
+</script>
+<script>
+(function () {
+  var fly = document.getElementById("fly");
+  if (!fly) return;
+  var busy = false;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  fly.addEventListener("click", function () {
+    if (busy) return;
+    busy = true;
+    if (reduce) { setTimeout(function () { busy = false; }, 300); return; }
+    var r = fly.getBoundingClientRect();
+    var out = window.innerWidth - r.left + 30;
+    var go = fly.animate([
+      { transform: "translate(0,0)" },
+      { transform: "translate(" + out * 0.5 + "px,-14px)", offset: .5 },
+      { transform: "translate(" + out + "px,0)" }
+    ], { duration: 1500, easing: "cubic-bezier(.5,0,.9,.6)", fill: "forwards" });
+    go.onfinish = function () {
+      var back = fly.animate([
+        { transform: "translate(" + (-(r.left + 90)) + "px,8px)" },
+        { transform: "translate(0,0)" }
+      ], { duration: 1600, easing: "cubic-bezier(.2,.6,.3,1)" });
+      go.cancel();
+      back.onfinish = function () { busy = false; };
+    };
+  });
+})();
+</script>
+
+
+
+</body>
+</html>
